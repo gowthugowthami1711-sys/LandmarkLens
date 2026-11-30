@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LANDMARKLENS — Discover the World, One Landmark at a Time</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#123D32;--emerald:#176B50;--sage:#E8F0E9;--ivory:#FAF9F5;--gold:#C6A66B;--muted:#5F6B65;--border:rgba(18,61,50,.14)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--forest);line-height:1.65}
+h1,h2,h3{font-family:'Playfair Display',serif;color:var(--forest)}
+.container{max-width:1180px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:50;background:rgba(250,249,245,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1.35rem}.brand span{color:var(--gold)}
+.nav-links{display:flex;gap:26px;font-size:.94rem;font-weight:500}.nav-links a:hover{color:var(--emerald)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--emerald);color:#fff;border:none;border-radius:999px;padding:.75rem 1.5rem;font-weight:600;cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{background:var(--forest);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--forest);border:1.5px solid var(--emerald)}
+.btn-outline:hover{background:var(--sage);color:var(--forest)}
+.hero{position:relative;min-height:640px;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(18,61,50,.94),rgba(23,107,80,.78)),url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1800&q=80');background-size:cover;background-position:center}
+.hero-inner{position:relative;z-index:2;padding:90px 0}
+.badge{display:inline-block;background:rgba(250,249,245,.15);border:1px solid rgba(250,249,245,.4);color:#fff;border-radius:999px;padding:.4rem 1rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+.hero h1{color:#fff;font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.06;max-width:780px}
+.hero p{color:rgba(255,255,255,.88);max-width:620px;margin:22px 0 34px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}.hero .btn-outline{color:#fff;border-color:rgba(255,255,255,.65)}
+section{padding:84px 0}.section-head{max-width:680px;margin-bottom:42px}
+.eyebrow{color:var(--gold);font-weight:600;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+.section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin:10px 0 14px}.section-head p{color:var(--muted)}
+.grid{display:grid;gap:24px}.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:0 12px 34px rgba(18,61,50,.07);transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 48px rgba(18,61,50,.13)}
+.card h3{margin:16px 0 10px}.card p{color:var(--muted);font-size:.96rem}
+.icon{width:48px;height:48px;border-radius:14px;background:var(--sage);display:grid;place-items:center;font-size:1.3rem}
+.destination{border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--border);box-shadow:0 12px 34px rgba(18,61,50,.08)}
+.destination img{width:100%;height:230px;object-fit:cover;display:block}.destination-body{padding:22px}
+.chip{display:inline-block;background:var(--sage);color:var(--forest);border-radius:999px;padding:.28rem .75rem;font-size:.75rem;font-weight:600;margin:4px 6px 0 0}
+.upload-panel{background:#fff;border:1px solid var(--border);border-radius:28px;padding:38px;box-shadow:0 18px 50px rgba(18,61,50,.10)}
+.dropzone{border:2px dashed rgba(23,107,80,.35);background:var(--sage);border-radius:20px;padding:48px 24px;text-align:center;cursor:pointer;transition:.2s;display:block}
+.dropzone:hover{border-color:var(--emerald);background:#dcebe1}
+#preview{max-width:100%;max-height:320px;border-radius:16px;margin-top:20px;display:none;box-shadow:0 10px 30px rgba(18,61,50,.15)}
+.note{margin-top:16px;color:var(--muted);font-size:.9rem}
+.map-preview{border-radius:22px;overflow:hidden;border:1px solid var(--border);box-shadow:0 14px 40px rgba(18,61,50,.10)}
+.map-preview iframe{width:100%;height:430px;border:0;display:block}
+.access-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.access-item{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px}
+footer{background:var(--forest);color:#E8F0E9;padding:54px 0;text-align:center}
+footer .brand{color:#fff}footer p{opacity:.75;font-size:.92rem;margin-top:12px}
+@media(max-width:900px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}.access-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.nav-links{display:none}.grid-3,.grid-4{grid-template-columns:1fr}.hero{min-height:560px}.upload-panel{padding:24px}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<div class="brand">LANDMARK<span>LENS</span></div>
+<nav class="nav-links"><a href="#home">Home</a><a href="#identify">Identify Landmark</a><a href="#explore">Explore</a><a href="#maps">Smart Maps</a><a href="#about">About</a><a href="#accessibility">Accessibility</a></nav>
+<a class="btn" href="http://localhost:8501">Launch Application</a>
+</div></header>
+
+<section class="hero" id="home"><div class="container hero-inner">
+<span class="badge">Global landmark discovery</span>
+<h1>Discover the World,<br>One Landmark at a Time.</h1>
+<p>Upload a photograph and discover the story, identity and location of remarkable places around the world.</p>
+<div class="hero-actions"><a class="btn" href="#identify">Identify a Landmark</a><a class="btn btn-outline" href="#explore">Explore the World</a></div>
+</div></section>
+
+<section id="identify"><div class="container">
+<div class="section-head"><div class="eyebrow">Landmark Identification</div><h2>Upload a photograph to begin</h2><p>Choose a JPG, JPEG, or PNG photograph of a famous landmark. You do not need to select a country, city, or landmark name.</p></div>
+<div class="upload-panel">
+<label class="dropzone" for="photo"><div class="icon">📷</div><h3>Upload or capture a photograph</h3><p class="note">Click to choose a file, or drag and drop an image here.</p><input id="photo" type="file" accept="image/jpeg,image/jpg,image/png" hidden></label>
+<img id="preview" alt="Uploaded landmark photograph preview">
+<div style="margin-top:24px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="http://localhost:8501">Identify Landmark</a><button class="btn btn-outline" onclick="clearPreview()">Remove photograph</button></div>
+<p class="note">This page provides the public interface and photograph preview. Landmark identification, location details, and maps are completed by the LANDMARKLENS application running through Streamlit.</p>
+</div></div></section>
+
+<section id="explore" style="background:#fff"><div class="container">
+<div class="section-head"><div class="eyebrow">Global Discovery</div><h2>Explore remarkable destinations</h2><p>Browse landmarks across India and around the world, with location details and direct map access.</p></div>
+<div class="grid grid-3">
+<div class="destination"><img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80" alt="Taj Mahal"><div class="destination-body"><h3>Taj Mahal</h3><p>Agra, Uttar Pradesh, India</p><span class="chip">Historic monument</span><span class="chip">India</span></div></div>
+<div class="destination"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80" alt="Eiffel Tower"><div class="destination-body"><h3>Eiffel Tower</h3><p>Paris, Île-de-France, France</p><span class="chip">Tower</span><span class="chip">France</span></div></div>
+<div class="destination"><img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=900&q=80" alt="Statue of Liberty"><div class="destination-body"><h3>Statue of Liberty</h3><p>New York City, New York, United States</p><span class="chip">Monument</span><span class="chip">United States</span></div></div>
+</div></div></section>
+
+<section id="maps"><div class="container">
+<div class="section-head"><div class="eyebrow">Smart Maps</div><h2>Find the exact location</h2><p>After identification, LANDMARKLENS displays verified coordinates, an interactive map, directions, and satellite-view options.</p></div>
+<div class="map-preview"><iframe title="LANDMARKLENS smart map preview" src="https://www.openstreetmap.org/export/embed.html?bbox=77.0382%2C28.6094%2C77.0402%2C28.6114&layer=mapnik&marker=28.6104%2C77.0392"></iframe></div>
+</div></section>
+
+<section id="about" style="background:#fff"><div class="container">
+<div class="section-head"><div class="eyebrow">About</div><h2>Recognition with clarity</h2><p>LANDMARKLENS compares visual features from an uploaded photograph with a curated, expandable landmark reference collection. Results are shown only when the match is reliable.</p></div>
+<div class="grid grid-4">
+<div class="card"><div class="icon">🖼️</div><h3>Photograph upload</h3><p>Upload JPG, JPEG, or PNG images or use a device camera.</p></div>
+<div class="card"><div class="icon">🔍</div><h3>Landmark identification</h3><p>Visual features are compared with landmark references.</p></div>
+<div class="card"><div class="icon">📜</div><h3>Travel discovery</h3><p>View history, cultural importance, and interesting facts.</p></div>
+<div class="card"><div class="icon">🗺️</div><h3>Exact navigation</h3><p>Open the identified landmark location in Google Maps.</p></div>
+</div></div></section>
+
+<section id="accessibility"><div class="container">
+<div class="section-head"><div class="eyebrow">Accessibility</div><h2>Designed for everyone</h2><p>LANDMARKLENS includes practical accessibility features across the application.</p></div>
+<div class="access-grid">
+<div class="access-item"><h3>Text-to-speech</h3><p>Identification results can be read aloud.</p></div>
+<div class="access-item"><h3>Adjustable text size</h3><p>Increase or reduce interface text for comfortable reading.</p></div>
+<div class="access-item"><h3>High-contrast mode</h3><p>Improve visibility with a high-contrast display option.</p></div>
+<div class="access-item"><h3>Keyboard navigation</h3><p>Navigate clearly using keyboard controls and screen-reader labels.</p></div>
+</div></div></section>
+
+<footer><div class="container"><div class="brand">LANDMARK<span style="color:var(--gold)">LENS</span></div><p>Discover the World, One Landmark at a Time.</p><p>Landmark identification results depend on photograph quality and the available reference collection.</p></div></footer>
+<script>
+const input=document.getElementById('photo'),preview=document.getElementById('preview');
+input.addEventListener('change',()=>{const f=input.files[0];if(!f)return;
+if(!/\.(jpe?g|png)$/i.test(f.name)){alert('Please choose a JPG, JPEG, or PNG photograph.');input.value='';return}
+preview.src=URL.createObjectURL(f);preview.style.display='block'});
+function clearPreview(){input.value='';preview.style.display='none';preview.removeAttribute('src')}
+</script>
+</body></html>
